@@ -3,7 +3,7 @@ function [cat, sessions] = crt_category_map(naming, observer, min_sessions)
 %   cat = crt_category_map(M.naming, observer) returns a 1355 x 1 vector of
 %   category indices for the colors named with the same category in all
 %   sessions (two sessions; for O10, who ran five, the category given in at
-%   least four of them, as in Sugiyama, 1994), and 0 otherwise.
+%   least four of them, as in the original analysis), and 0 otherwise.
 %   crt_category_map(..., k) requires agreement in at least k sessions.
 figp = fig_parameters();
 sel = naming(naming.observer == observer, :);

@@ -21,9 +21,8 @@ categories, and with a null model in which memory is as uncertain as
 observed but has no preferred direction.
 
 The experiments were run at the Tokyo Institute of Technology between 1992
-and 1994 (Maruyama, 1992; Sugiyama, 1994; master's theses supervised by
-K. Uchikawa). The data were transcribed from the original laboratory files
-and data sheets in 2026.
+and 1994. The data were transcribed from the original laboratory files and
+data sheets in 2026.
 
 ## Requirements
 
