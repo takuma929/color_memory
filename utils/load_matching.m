@@ -1,7 +1,7 @@
 function M = load_matching()
 % LOAD_MATCHING  The CRT memory-matching data (data/matching/).
-%   M.match   table: observer, test_set, session, trial, test_id, test_L, test_j,
-%             test_g, match_id, match_L, match_j, match_g
+%   M.match   table: observer, session, trial, test_id, test_L, test_j, test_g,
+%             match_id, match_L, match_j, match_g
 %   M.naming  table: observer, session, id, L, j, g, category (the 1355 CRT colors)
 %   M.focal   table: observer, category, id, L, j, g
 %   M.stim    table of the 1355 CRT colors: id, L, j, g, x, y, Y, R, G, B

@@ -1,7 +1,7 @@
 function D = load_cascade()
 % LOAD_CASCADE  The cascade-selection data (data/cascade/).
 %   D.sel     table of retained chips: dataset, observer, session, test_chip,
-%             chip, stage, final, date, sheet (see README)
+%             chip, stage, final (see README)
 %   D.naming  table: dataset, observer, session, chip, category
 %   D.focal   table: dataset, observer, session, category, chip
 %   D.trials  table with one row per trial: dataset, observer, session,

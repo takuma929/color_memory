@@ -117,7 +117,6 @@ The 424 chips of the OSA Uniform Color Scales, one row per chip.
 | `chip` | Retained chip |
 | `stage` | Last stage (1 to 4) at which the chip was retained |
 | `final` | 1 for the chip chosen at the end (at stage 3 in some trials) |
-| `date`, `sheet` | Date of the session and page of the original data sheets (`maruyama_*` only) |
 
 | `dataset` | Condition | Test chips | Sessions | Observers |
 | --- | --- | --- | --- | --- |
@@ -138,7 +137,7 @@ observer and naming session (`dataset`, `observer`, `session`, `chip`,
 | File | Content |
 | --- | --- |
 | `crt_stimuli.csv` | The 1355 CRT colors: `id`, `L`, `j`, `g`, chromaticity `x`, `y`, luminance factor `Y`, and an sRGB rendering `R`, `G`, `B` |
-| `matching.csv` | One row per match: `observer`, `test_set` (1: the first 100 test colors; 2: the 103 added later), `session` (date, m:d:yy), `trial`, the test color (`test_id`, `test_L`, `test_j`, `test_g`) and the matched color (`match_id`, `match_L`, `match_j`, `match_g`) |
+| `matching.csv` | One row per match: `observer`, `session` (date, m:d:yy), `trial`, the test color (`test_id`, `test_L`, `test_j`, `test_g`) and the matched color (`match_id`, `match_L`, `match_j`, `match_g`) |
 | `color_naming.csv` | Category of each of the 1355 colors for each observer and naming session |
 | `focal_colors.csv` | Focal color of each category for each observer |
 
