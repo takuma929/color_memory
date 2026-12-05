@@ -1,0 +1,14 @@
+# Figures written by the scripts
+figs/
+
+# Local files that are not part of the release
+doc/
+legacy/
+data_preparation/
+
+# OS and editor files
+.DS_Store
+._*
+*.asv
+*.m~
+~$*
