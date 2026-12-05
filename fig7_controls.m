@@ -5,7 +5,8 @@
 % observer's own color name (O3, O4). Trials of the two observers pooled.
 % (a, b) Category purity.
 % (c, d) Mean distance of the retained chips from the test chip.
-% Output: figs/fig7.{png,pdf}; statistics printed.
+% Output: figs/fig7.{png,pdf}; statistics printed, including the focal shift
+% and the chroma shift, which are not drawn.
 
 clearvars; close all;
 project_root = fileparts(mfilename('fullpath'));
@@ -21,23 +22,26 @@ txt = {'FontSize', figp.fontsize, 'FontName', figp.fontname};
 summ = @(R, f) [nanmean(R.(f), 1); reshape(nanmean(nanmean(R.null.(f), 1), 3), 1, 4)];
 for i = 1:size(sets,1)
     R = Rx{i}; p = summ(R, 'purity'); c = summ(R, 'incl');
-    fprintf('%-18s %s (n = %2d): chips %s; purity %s (null %s); share %s (null %s)\n', sets{i,1}, sets{i,2}, numel(R.trials), ...
-        mat2str(round(nanmean(R.n,1),1)), mat2str(p(1,:),2), mat2str(p(2,:),2), mat2str(c(1,:),2), mat2str(c(2,:),2));
+    fprintf('%-18s %s (n = %2d): chips %s; purity %s (null %s); share %s (null %s); focal shift %s; chroma shift %s\n', sets{i,1}, sets{i,2}, numel(R.trials), ...
+        mat2str(round(nanmean(R.n,1),1)), mat2str(p(1,:),2), mat2str(p(2,:),2), mat2str(c(1,:),2), mat2str(c(2,:),2), ...
+        mat2str(nanmean(R.proj,1),2), mat2str(nanmean(R.dchroma,1),2));
 end
 % statistics over trials, the two observers of a pair pooled, at every stage: purity of each
 % condition against its null (paired t test: the trial against the mean of its null draws), and
-% purity and distance between the two conditions of a pair (two-sample t test)
+% purity, distance, focal shift (proj) and chroma shift (dchroma) between the two conditions of a
+% pair (two-sample t test)
 nullmean = @(R, f) reshape(nanmean(R.null.(f), 3), [], 4);      % trials x 4: mean of the null draws
 pooled = @(d, obs, f) [get(d, obs(1)).(f); get(d, obs(2)).(f)];
 pooled_null = @(d, obs, f) [nullmean(get(d, obs(1)), f); nullmean(get(d, obs(2)), f)];
 pairs = {{"maruyama_counting", "maruyama_nocount", ["O8" "O9"], {'counting aloud', 'no task'}, [1 2]}, ...
          {"maruyama_memory", "maruyama_naming", ["O3" "O4"], {'memory', 'own name'}, [3 4]}};
 meas = {'purity', 'Category purity', [0.4 1.05]; 'dist', {'Distance from', 'test chip [OSA units]'}, [0 5]};
+stat_fields = {'purity', 'dist', 'proj', 'dchroma'};
 fprintf('\nStatistics over trials, the two observers pooled (t tests)\n');
 for q = 1:2
     P = pairs{q};
-    for m = 1:2
-        f = meas{m,1}; V1 = pooled(P{1}, P{3}, f); V2 = pooled(P{2}, P{3}, f);
+    for m = 1:numel(stat_fields)
+        f = stat_fields{m}; V1 = pooled(P{1}, P{3}, f); V2 = pooled(P{2}, P{3}, f);
         fprintf('  %-8s %s (n = %d) vs %s (n = %d):\n', f, P{1}, size(V1,1), P{2}, size(V2,1));
         for k = 1:4
             line = sprintf('    stage %d: %.2f vs %.2f', k, nanmean(V1(:,k)), nanmean(V2(:,k)));
