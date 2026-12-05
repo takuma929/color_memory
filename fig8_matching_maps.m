@@ -2,7 +2,7 @@
 % Figure 8: memory matching on the CRT (Experiment 2).
 % (a) Trial procedure.
 % (b-d) For each observer (O5, O10, O7; one row each), an arrow from each of
-%     the 203 test colors to the mean of its five matches in the j-g plane,
+%     the 203 test colors to the mean of its matches in the j-g plane,
 %     in four bands of test lightness, over the observer's category regions
 %     and focal colors.
 % Output: figs/fig8.{png,pdf}
@@ -44,7 +44,7 @@ for r = 1:3
     cat = crt_category_map(M.naming, o);
     rr = M.match(M.match.observer == o, :);
     fc = M.focal(M.focal.observer == o, :);
-    % the mean of the five matches of every test color, in the j-g plane
+    % the mean of the matches of every test color, in the j-g plane
     [tid, ~, it] = unique(rr.test_id);
     mj = accumarray(it, rr.match_j, [], @mean); mg = accumarray(it, rr.match_g, [], @mean); nmatch = accumarray(it, 1);
     for c = 1:4
@@ -95,7 +95,7 @@ ax = place_axes(fig, [8.3 3.7 9.3 0.4]); axis(ax, 'off'); xlim(ax, [0 9.3]); yli
 plot(ax, 0.2, 0.5, 'o', 'MarkerSize', 1.6, 'MarkerFaceColor', 'k', 'MarkerEdgeColor', 'none');
 text(ax, 0.5, 0.5, 'test color', txt{:}, 'VerticalAlignment', 'middle');
 plot(ax, 2.4, 0.5, 'o', 'MarkerSize', 1.6, 'MarkerFaceColor', 'k', 'MarkerEdgeColor', 'none'); draw_arrow(ax, [2.4 0.5], [3.0 0.5], [0.3 0.3 0.3], 'LineWidth', 0.5, 'HeadLength', 0.07, 'HeadWidth', 0.06);
-text(ax, 3.3, 0.5, 'shift to the mean of its five matches', txt{:}, 'VerticalAlignment', 'middle');
+text(ax, 3.3, 0.5, 'shift to the mean of its matches', txt{:}, 'VerticalAlignment', 'middle');
 plot(ax, 7.6, 0.5, 'p', 'MarkerSize', 7, 'MarkerFaceColor', 'w', 'MarkerEdgeColor', 'k', 'LineWidth', 0.6);
 text(ax, 7.9, 0.5, 'focal color', txt{:}, 'VerticalAlignment', 'middle');
 export_panel(fig, 'fig8');

@@ -5,7 +5,7 @@
 %     border test colors, observed and null (random direction, same distance).
 % (c) Shift toward the focal color, observed and null.
 % (d) Lightness shift by test lightness. (e) Chroma shift by test chroma.
-% (f) Category purity of the five matches, interior and border test colors.
+% (f) Category purity of the matches to a test color, interior and border test colors.
 % Output: figs/fig9.{png,pdf}; statistics printed.
 
 clearvars; close all;
@@ -29,7 +29,7 @@ for i = 1:3
     h = histcounts(R.d, edges, 'Normalization', 'probability');
     plot(ax, 0:12, h, '-', 'Color', colO(i,:), 'LineWidth', 0.9);
     plot(ax, 0:12, h, 'o', 'MarkerFaceColor', colO(i,:), 'MarkerEdgeColor', 'k', 'MarkerSize', 5, 'LineWidth', figp.markeredge);
-    fprintf('%s: %d matches; distance mean %.2f, median %.2f, exact %.0f%%, within 2 (nearest neighbours) %.0f%%, mean of 5-match spread %.2f\n', ...
+    fprintf('%s: %d matches; distance mean %.2f, median %.2f, exact %.0f%%, within 2 (nearest neighbours) %.0f%%, mean spread of the matches to a test color %.2f\n', ...
         obs(i), numel(R.d), mean(R.d), median(R.d), 100*mean(R.d == 0), 100*mean(R.d <= 2.01), nanmean(R.spread));
 end
 format_axes(ax, true); xlim(ax, [-0.5 10]); xlabel(ax, {'Distance of match', 'from test color [OSA units]'}); ylabel(ax, 'Fraction of matches');
@@ -121,7 +121,7 @@ plot(ax, [0 14], [0 0], 'k:', 'LineWidth', 0.5);
 format_axes(ax, true); xlim(ax, [0 14]); ylim(ax, [-1.6 1.2]); xlabel(ax, 'Chroma of test color [OSA units]'); ylabel(ax, {'Chroma shift', 'of match [OSA units]'});
 olab(ax, 13.7, 1.18, 0.24);
 panel_letter(fig, ax, '(e)');
-%% (f) category purity of the five matches, interior vs border test colors
+%% (f) category purity of the matches to a test color, interior vs border test colors
 ax = place_axes(fig, [x0(3) y0(2) pw ph]);
 for i = 1:3
     R = Rs{i};
@@ -132,11 +132,11 @@ for i = 1:3
     bar(ax, i - 0.2, pin, 0.36, 'FaceColor', tintO(i,:), 'EdgeColor', 'none');   % interior: the tint
     bar(ax, i + 0.2, pbo, 0.36, 'FaceColor', 0.8 + 0.2*colO(i,:), 'EdgeColor', 'none');   % border: paler still
     plot(ax, (i - 0.2)*[1 1], pin + sin_*[-1 1], 'k-', 'LineWidth', 0.6); plot(ax, (i + 0.2)*[1 1], pbo + sbo*[-1 1], 'k-', 'LineWidth', 0.6);
-    fprintf('%s: purity of the five matches: interior tests %.2f (n = %d), border tests %.2f (n = %d); all five in one category: %.0f%% / %.0f%%\n', ...
+    fprintf('%s: purity of the matches to a test color: interior tests %.2f (n = %d), border tests %.2f (n = %d); all in one category: %.0f%% / %.0f%%\n', ...
         obs(i), pin, sum(interior), pbo, sum(~interior), 100*mean(R.purity(interior) == 1), 100*mean(R.purity(~interior) == 1));
 end
 format_axes(ax, 'y'); xlim(ax, [0.4 3.6]); ylim(ax, [0.5 1.2]); ax.YTick = 0.5:0.1:1; ax.XTick = 1:3; ax.XTickLabel = cellstr(obs);
-ylabel(ax, {'Purity of', 'the five matches'}); xlabel(ax, 'Observer');
+ylabel(ax, {'Purity of', 'the matches'}); xlabel(ax, 'Observer');
 % labels of the two bars, with leader lines
 text(ax, 0.8, 1.19, 'interior', txt{:}, 'VerticalAlignment', 'top', 'HorizontalAlignment', 'center');
 plot(ax, [0.8 0.8], [1.11 1.02], 'k-', 'LineWidth', 0.5);

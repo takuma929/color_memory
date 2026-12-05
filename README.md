@@ -53,7 +53,7 @@ each time.
 
 | Script | Figure | Content |
 | --- | --- | --- |
-| `fig1_hypotheses.m` | 1 | Three accounts of memory for a color, and the bowl-and-ball model |
+| `fig1_hypotheses.m` | 1 | Two accounts of memory for a color, and the bowl-and-ball model |
 | `fig2_stimuli_procedure.m` | 2 | The 424 OSA chips, the chip holder and the cascade procedure |
 | `fig3_color_naming.m` | 3 | Categorical color naming: majority map, focal chips, agreement |
 | `fig4_cascade_examples.m` | 4 | Five example trials of Experiment 1a |

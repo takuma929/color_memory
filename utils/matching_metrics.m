@@ -12,7 +12,7 @@ function R = matching_metrics(M, observer, varargin)
 %   test color by the observed distance in a random direction, to a color
 %   of the 1355 (the nearest color to the random displacement), R.null.*
 %   (nMatch x nSamples). R.cat is the category map, R.focal the focal colors.
-%   Also returns, per test color, the dispersion of its 5 matches: R.spread
+%   Also returns, per test color, the dispersion of its matches: R.spread
 %   (mean distance of the matches from their centroid) and R.purity (largest
 %   fraction of the matches in one category).
 p = inputParser; p.addParameter('NullSamples', 100); p.addParameter('Seed', 0); p.parse(varargin{:}); o = p.Results;
@@ -65,7 +65,7 @@ for i = 1:n
         if nv > 0, R.null.proj(i, :) = ((mt_n - test(i,:)) .* w * v') / nv; end
     end
 end
-% per test color: the dispersion and the category purity of its five matches
+% per test color: the dispersion and the category purity of its matches
 [ut, ~, it] = unique(r.test_id);
 R.test_unique = ut; nt = numel(ut);
 R.spread = nan(nt, 1); R.purity = nan(nt, 1);

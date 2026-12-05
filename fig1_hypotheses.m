@@ -1,5 +1,5 @@
 % fig1_hypotheses
-% Figure 1: three accounts of memory for a color.
+% Figure 1: two accounts of memory for a color.
 % (a) (i) Uniform uncertainty; (ii) uncertainty bounded by the category and
 %     drawn toward its focal color; (iii) a color at a border, which settles
 %     into one category on each trial. Drawn on the L = 0 plane with the
@@ -18,7 +18,7 @@ colU = [0.5 0.5 0.5];
 W = figp.twocolumn; H = 5.4;
 fig = new_figure(W, H);
 
-%% (a) three accounts, drawn on the L = 0 plane with two categories (green and yellow)
+%% (a) the two accounts in three cases, drawn on the L = 0 plane with two categories (green and yellow)
 D = load_cascade();
 cat = category_map(D.naming, "sugiyama", "O5");
 titles = {{'(i) color difference:', 'uniform uncertainty'}, ...
@@ -92,7 +92,7 @@ for q = 1:3
     % category names
     if q == 1
         text(ax, 10.2, 5.2, 'green', 'Color', figp.col.category(2,:), txt{:}, 'VerticalAlignment', 'middle');
-        text(ax, 13.2, -2.0, 'yellow', 'Color', figp.col.category(3,:), txt{:}, 'HorizontalAlignment', 'right');
+        text(ax, 10.2, 3.85, 'yellow', 'Color', figp.col.category(3,:), txt{:}, 'VerticalAlignment', 'middle');
     end
 end
 panel_letter(fig, ax_a, '(a)');
